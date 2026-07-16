@@ -422,7 +422,13 @@ open class Terminal {
     var refreshEnd = -1
     var scrollInvariantRefreshStart = Int.max
     var scrollInvariantRefreshEnd = -1
-    var userScrolling = false
+    /// When `true`, output no longer forces the viewport to the bottom of the
+    /// buffer (see `bufferScroll`) — the display holds its current position while
+    /// new lines accumulate in scrollback. Upstream sets this only transiently
+    /// during a scroller drag; claude-term drives it as a user-facing "Scroll
+    /// Lock" toggle, so it is exposed publicly. Made `public` in the claude-term
+    /// fork; the sole diff from upstream v1.13.0.
+    public var userScrolling = false
     var lineFeedMode = false
     
     // We do not implement smooth scrolling here, dubious value, but
